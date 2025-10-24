@@ -1,0 +1,68 @@
+{% load static %}
+<html>
+<head>
+<title>Upload | Detection of Diseases In Rice Leaf Using CNN</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+<link rel="icon" type="image/x-icon" href="{% static '/images/favicon.png' %}">
+ <script LANGUAGE="Javascript" >
+function validate(){
+	var x=document.forms["f1"]["t1"].value;
+	if(x == null || x==""){
+		window.alert("plant image must be upload");
+		document.f1.t1.focus();
+		return false;
+	}	
+	return true;
+}
+	</script>
+<style>
+	.sub-container{
+		width: 1200px;height: 400px;margin: auto;margin-top: 90px;padding: 20px;text-align:center;
+	}
+	.btn{
+		margin:auto;width: 100px;height: 40px;background-color: #0275d8;border-radius: 10px;line-height: 40px;
+		cursor:pointer;
+	}	
+	.form {
+		position: relative;z-index: 1;background: #FFFFFF;max-width: 360px;
+		margin: 0 auto 100px;padding: 30px;text-align: center;
+		box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+	}
+	.form input {
+		font-family: "Roboto", sans-serif;outline: 0;background: #f2f2f2;width: 100%;
+		border: 0;margin: 0 0 15px;padding: 15px;box-sizing: border-box;
+		font-size: 14px;
+	}
+	.logout{
+		width: 100px;height: 40px;background-color: black;border-radius: 10px;line-height: 40px;
+		margin-left: 850px;
+	}
+</style>
+</head>
+	<body>
+		<div class="container">
+			<div class="sub-container">
+				<div class="logout">
+					<a href="{% url 'signout' %}">Logout</a>
+				</div>
+				<br>
+				<div class="title">
+					<h2>Detection of Diseases in Rice Leaf using CNN</h2>
+				</div>
+				<br><br><br>
+				<div class="upload-page">
+					<div class="form">
+						<h3>Upload Image</h3>
+						<br>
+						<form name="f1" method="post" action={% url 'UploadImage' %} enctype="multipart/form-data" OnSubmit="return validate()">
+							{% csrf_token %}
+							<input type="file" name="t1" size="60">
+							<button type="submit" class="btn">Upload</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

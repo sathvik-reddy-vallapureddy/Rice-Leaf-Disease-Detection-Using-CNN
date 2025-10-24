@@ -1,0 +1,74 @@
+{% load static %}
+<html>
+<head>
+<title>Home | Detection of Diseases In Rice Leaf Using CNN</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}"/>
+<link rel="icon" type="image/x-icon" href="{% static '/images/favicon.png' %}">
+
+<style>
+
+	.sub-container{
+		width:1200px;
+		height:400px;
+		margin:auto;
+		margin-top: 150px;
+		padding: 20px;
+		text-align: center;
+	}
+
+	.btn{
+		margin: auto;
+		width: 100px;
+		height: 40px;
+		background-color: #0275d8;
+		border-radius: 10px;
+		line-height: 40px;
+	}
+
+	.inline{
+		margin: auto;
+		width: 500px;
+		display: flex;
+		align-items: center;
+		justify-content: space-around;
+	}
+
+</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="sub-container">
+			{% for message in messages %}
+				<p>{{ message }}</p>
+			{% endfor %}
+
+			<div class="title">
+				<h1>Detection of Diseases in Rice Leaf using CNN</h1>
+			</div>
+			<br><br><br>
+
+			<div class="inline">
+
+				<div class="btn">
+					<a href="{% url 'register' %}">Register</a>
+				</div>
+				
+				<div class="btn">
+					<a href="{% url 'Login' %}">Login</a>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
